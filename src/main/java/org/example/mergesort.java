@@ -7,10 +7,8 @@ public class mergesort {
         int mid = arr.length / 2;
         int[] left = new int[mid];
         int[] right = new int[arr.length - mid];
-        for (int i = 0; i < mid; i++)
-            left[i] = arr[i];
-        for (int i = mid; i < arr.length; i++)
-            right[i - mid] = arr[i];
+        System.arraycopy(arr, 0, left, 0, mid);
+        if (arr.length - mid >= 0) System.arraycopy(arr, mid, right, mid - mid, arr.length - mid);
         mergeSort(left);
         mergeSort(right);
         merge(arr, left, right);
